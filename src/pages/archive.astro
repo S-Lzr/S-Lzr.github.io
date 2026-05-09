@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, withBase } from '../lib/site';
+import { formatDate, getPostHref, isPublished, sortNewestFirst } from '../lib/posts';
+
+const posts = sortNewestFirst((await getCollection('posts')).filter(isPublished));
+const years = [...new Set(posts.map((post) => post.data.date.getFullYear()))];
+---
+
+<BaseLayout title="Archive" description={`All writing by ${SITE.name}.`}>
+  <header class="topbar">
+    <a class="site-title" href={withBase('/')}>{SITE.name}</a>
+    <a href={withBase('/archive/')}>Archive</a>
+  </header>
+
+  <main>
+    <h1>Archive</h1>
+    <p class="page-intro">All essays, notes, projects, and posts.</p>
+
+    {years.map((year) => (
+      <section class="archive-year">
+        <h2>{year}</h2>
+        <ul>
+          {posts
+            .filter((post) => post.data.date.getFullYear() === year)
+            .map((post) => (
+              <li>
+                <span>{formatDate(post.data.date)}</span>
+                <a href={getPostHref(post)}>{post.data.title}</a>
+                <em>{post.data.section}</em>
+              </li>
+            ))}
+        </ul>
+      </section>
+    ))}
+  </main>
+</BaseLayout>

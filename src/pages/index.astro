@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, withBase } from '../lib/site';
+import { getPostHref, isPublished, sectionOrder, sortNewestFirst } from '../lib/posts';
+
+const posts = sortNewestFirst((await getCollection('posts')).filter(isPublished));
+const sections = sectionOrder
+  .map((section) => ({
+    title: section,
+    posts: posts.filter((post) => post.data.section === section),
+  }))
+  .filter((group) => group.posts.length > 0);
+---
+
+<BaseLayout>
+  <header class="home-header">
+    <nav class="topbar" aria-label="Primary navigation">
+      <a class="site-title" href={withBase('/')}>{SITE.name}</a>
+      <a href={withBase('/archive/')}>Archive</a>
+    </nav>
+
+    <p class="bio">
+      <strong>{SITE.name}</strong> {SITE.bio}
+    </p>
+
+    <p class="contact-line">
+      <a href={`mailto:${SITE.email}`}>Email</a>
+      <span>·</span>
+      <a href={SITE.github}>GitHub</a>
+      <span>·</span>
+      <a href={SITE.linkedin}>LinkedIn</a>
+    </p>
+  </header>
+
+  <main>
+    {sections.map((section) => (
+      <section class="section-list">
+        <h2>{section.title}</h2>
+        <ul>
+          {section.posts.map((post) => (
+            <li>
+              <a href={getPostHref(post)}>{post.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </main>
+</BaseLayout>

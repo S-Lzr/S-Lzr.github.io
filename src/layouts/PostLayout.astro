@@ -1,0 +1,37 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import type { Post } from '../lib/posts';
+import { formatDate, getPostHref } from '../lib/posts';
+import { SITE, withBase } from '../lib/site';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const canonicalPath = getPostHref(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <header class="topbar">
+    <a class="site-title" href={withBase('/')}>{SITE.name}</a>
+    <a href={withBase('/archive/')}>Archive</a>
+  </header>
+
+  <main class="post">
+    <p class="eyebrow"><a href={withBase('/archive/')}>{post.data.section}</a></p>
+    <h1>{post.data.title}</h1>
+    <p class="post-description">{post.data.description}</p>
+    <p class="post-date">{formatDate(post.data.date)}</p>
+
+    <article class="prose">
+      <slot />
+    </article>
+  </main>
+
+  <footer class="footer">
+    <a href={withBase('/')}>Home</a>
+    <span>·</span>
+    <a href={canonicalPath}>Permalink</a>
+  </footer>
+</BaseLayout>

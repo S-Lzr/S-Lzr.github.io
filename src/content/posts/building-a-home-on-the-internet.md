@@ -1,5 +1,5 @@
 ---
-title: "Building a Home on the Internet"
+title: "Template"
 description: "A first note about why I want a personal site for essays, projects, and technical thinking."
 date: 2026-05-08
 section: "Essays"

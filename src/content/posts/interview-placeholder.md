@@ -1,5 +1,5 @@
 ---
-title: "Interview Placeholder"
+title: "Template"
 description: "A placeholder page for future interviews, podcasts, talks, or external appearances."
 date: 2026-05-03
 section: "Interviews"

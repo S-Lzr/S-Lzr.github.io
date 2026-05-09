@@ -1,5 +1,5 @@
 ---
-title: "Embedded LED Matrix Driver"
+title: "Template"
 description: "A small project log for a multiplexed LED matrix driver."
 date: 2026-05-06
 section: "Projects"

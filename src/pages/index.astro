@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import { SITE, withBase } from '../lib/site';
 import { getPostHref, isPublished, sectionOrder, sortNewestFirst } from '../lib/posts';
 
@@ -17,11 +18,15 @@ const sections = sectionOrder
   <header class="home-header">
     <nav class="topbar" aria-label="Primary navigation">
       <a class="site-title" href={withBase('/')}>{SITE.name}</a>
-      <a href={withBase('/archive/')}>Archive</a>
+      <div class="topbar-actions">
+        <a href={withBase('/archive/')}>Archive</a>
+        <ThemeToggle />
+      </div>
     </nav>
 
-    <p class="bio">
-      <strong>{SITE.name}</strong> {SITE.bio}
+    <p>
+      <strong>{SITE.name}</strong> is an electrical engineering student interested in data capture,
+      signal analysis, embedded systems, and automation.
     </p>
 
     <p class="contact-line">

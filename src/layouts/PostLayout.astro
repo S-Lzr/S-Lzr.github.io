@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import type { Post } from '../lib/posts';
 import { formatDate, getPostHref } from '../lib/posts';
 import { SITE, withBase } from '../lib/site';
@@ -15,7 +16,10 @@ const canonicalPath = getPostHref(post);
 <BaseLayout title={post.data.title} description={post.data.description}>
   <header class="topbar">
     <a class="site-title" href={withBase('/')}>{SITE.name}</a>
-    <a href={withBase('/archive/')}>Archive</a>
+    <div class="topbar-actions">
+      <a href={withBase('/archive/')}>Archive</a>
+      <ThemeToggle />
+    </div>
   </header>
 
   <main class="post">

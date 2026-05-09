@@ -1,5 +1,5 @@
 ---
-title: "Technical Education Should Reward Clear Explanations"
+title: "Template"
 description: "A short opinion piece on why engineering education should value explanation as much as answers."
 date: 2026-05-04
 section: "Op-eds"

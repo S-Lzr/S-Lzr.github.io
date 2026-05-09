@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import { SITE, withBase } from '../lib/site';
 import { formatDate, getPostHref, isPublished, sortNewestFirst } from '../lib/posts';
 
@@ -11,7 +12,10 @@ const years = [...new Set(posts.map((post) => post.data.date.getFullYear()))];
 <BaseLayout title="Archive" description={`All writing by ${SITE.name}.`}>
   <header class="topbar">
     <a class="site-title" href={withBase('/')}>{SITE.name}</a>
-    <a href={withBase('/archive/')}>Archive</a>
+    <div class="topbar-actions">
+      <a href={withBase('/archive/')}>Archive</a>
+      <ThemeToggle />
+    </div>
   </header>
 
   <main>

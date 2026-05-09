@@ -1,0 +1,41 @@
+<button
+  class="theme-toggle"
+  type="button"
+  data-theme-toggle
+  aria-label="Switch to light mode"
+  title="Switch theme"
+>
+  <span data-theme-toggle-label>Light</span>
+</button>
+
+<script is:inline>
+  (() => {
+    const buttons = document.querySelectorAll('[data-theme-toggle]');
+
+    const getTheme = () =>
+      document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+
+    const applyTheme = (theme) => {
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem('theme', theme);
+
+      buttons.forEach((button) => {
+        const label = button.querySelector('[data-theme-toggle-label]');
+        const nextTheme = theme === 'dark' ? 'light' : 'dark';
+        const text = theme === 'dark' ? 'Light' : 'Dark';
+
+        if (label) label.textContent = text;
+        button.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
+      });
+    };
+
+    applyTheme(getTheme());
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const nextTheme = getTheme() === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+      });
+    });
+  })();
+</script>

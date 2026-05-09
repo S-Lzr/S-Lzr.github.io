@@ -1,5 +1,5 @@
 ---
-title: "Notes on RC Circuits"
+title: "Template"
 description: "A short reminder about the intuition behind first-order RC charging and discharging."
 date: 2026-05-07
 section: "Short posts"

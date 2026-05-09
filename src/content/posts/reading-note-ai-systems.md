@@ -1,5 +1,5 @@
 ---
-title: "Reading Note: Thinking About Complex Systems"
+title: "Template"
 description: "A research-style note about how technical systems fail in indirect ways."
 date: 2026-05-05
 section: "Research notes"

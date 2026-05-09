@@ -1,10 +1,35 @@
 :root {
+  color-scheme: dark;
+  --background: #111111;
+  --text: #eeeeee;
+  --muted: #a9a9a9;
+  --line: #333333;
+  --button-background: #191919;
+  --button-border: #444444;
+  --button-hover: #242424;
+  --max-width: 700px;
+}
+
+html[data-theme='light'] {
   color-scheme: light;
   --background: #ffffff;
   --text: #111111;
   --muted: #666666;
   --line: #dddddd;
-  --max-width: 700px;
+  --button-background: #f7f7f7;
+  --button-border: #cccccc;
+  --button-hover: #eeeeee;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #111111;
+  --text: #eeeeee;
+  --muted: #a9a9a9;
+  --line: #333333;
+  --button-background: #191919;
+  --button-border: #444444;
+  --button-hover: #242424;
 }
 
 * {
@@ -22,6 +47,9 @@ body {
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 18px;
   line-height: 1.65;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
 }
 
 .site-shell {
@@ -48,9 +76,40 @@ a:hover {
   font-size: 17px;
 }
 
+.topbar-actions {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+}
+
 .site-title {
   font-weight: 700;
+  font-size: 30px;
   text-decoration: none;
+}
+
+.theme-toggle {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: 17px;
+  line-height: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  text-decoration-thickness: 2px;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
 }
 
 .home-header {
@@ -191,13 +250,26 @@ h1 {
     font-size: 17px;
   }
 
+  .site-title {
+    font-size: 19px;
+  }
+
   .site-shell {
     width: min(var(--max-width), calc(100% - 28px));
     margin-top: 28px;
   }
 
   .topbar {
+    gap: 18px;
     margin-bottom: 34px;
+  }
+
+  .topbar-actions {
+    gap: 12px;
+  }
+
+  .theme-toggle {
+    font-size: 17px;
   }
 
   h1 {
